@@ -56,7 +56,7 @@ const { rows, view = "current", query = "", group = "all" } = Astro.props;
           <td role="cell" data-label="Global minting limit">
             <strong>{r.totalLimitZchf === null ? "Unavailable" : `${formatCompact(r.totalLimitZchf)} ZCHF`}</strong>
             <span class="fc-cell-note">{r.limitUsedPct === null ? "" : `${formatPercent(r.limitUsedPct, 1)} used`}</span>
-            <span class="fc-cell-note">{r.isBridge ? "Bridge limit" : "Across all originals"}</span>
+            <span class="fc-cell-note">{r.isBridge ? "Bridge limit" : "Across active original families"}</span>
           </td>
         </tr>
       ))}

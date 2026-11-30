@@ -1,11 +1,9 @@
 /**
  * Live protocol data per collateral.
  *
- * Headline figures (minted, aggregate limit, remaining capacity, position counts, TVL)
- * come from the protocol's authoritative aggregate endpoint, /ecosystem/collateral/stats.
- * The position feed (/positions/list, V1 + V2) is grouped by collateral for the position
- * table and for position-safety metrics, and is reconciled against the aggregate: any
- * material divergence is flagged rather than hidden.
+ * Headline figures and safety metrics use active original families from /positions/list.
+ * Historical stats can include expired/closed family limits and must not override live terms.
+ * The stats endpoint remains a feed-completeness cross-check, not an active-scope total.
  *
  * Never derive protocol-wide capacity by summing position-level clone fields: every clone
  * repeats its parent's availableForClones, so the sum overstates by the number of clones.
@@ -18,6 +16,7 @@ import { getOrLoad, TTL } from "@/lib/cache";
 import * as api from "@/upstream/frankencoin";
 import type { Bridge, Challenge, LiveCollateral, Position, PositionCounts, PositionSafety, Reconciliation } from "@/types";
 import { bridgesByStablecoin } from "./bridges";
+import { positionFamilies } from "./position-families";
 
 export interface ProtocolSnapshot {
   byAddress: Map<string, LiveCollateral>;
@@ -45,7 +44,7 @@ export function positionUrl(address: string): string {
   return `${APP_URL}/monitoring/${address}`;
 }
 
-function mapPosition(p: api.ApiPosition, decimals: number, priceChf: number | null): Position {
+function mapPosition(p: api.ApiPosition, decimals: number, priceChf: number | null, family: { original: string | null; status: Position["status"] }): Position {
   const balance = fromWei(p.collateralBalance, decimals);
   const minted = fromWei(p.minted);
   const valueChf = priceChf !== null ? balance * priceChf : null;
@@ -53,7 +52,7 @@ function mapPosition(p: api.ApiPosition, decimals: number, priceChf: number | nu
     address: p.position,
     version: p.version,
     owner: p.owner,
-    status: p.closed ? "closed" : p.denied ? "denied" : "active",
+    ...family,
     isOriginal: Boolean(p.isOriginal),
     collateralBalance: balance,
     minted,
@@ -192,38 +191,52 @@ export function buildSnapshot({ positions, prices, collaterals, challenges, stat
     const priceUsd = typeof priceEntry?.price?.usd === "number" ? priceEntry.price.usd : typeof s?.price?.usd === "number" ? s.price.usd : null;
 
     const bridge = bridges.get(addr) ?? null;
-    const list = (grouped.get(addr) ?? [])
-      .map((p) => mapPosition(p, decimals, priceChf))
+    const raw = grouped.get(addr) ?? [];
+    const families = positionFamilies(raw, now);
+    const unresolvedFamily = [...families.states.values()].some((p) => p.original === null);
+    const list = raw
+      .map((p) => mapPosition(p, decimals, priceChf, families.states.get(p.position.toLowerCase())!))
       .sort((a, b) => b.minted - a.minted || b.collateralBalance - a.collateralBalance);
     const active = list.filter((p) => p.status === "active");
 
-    const mintedFromPositions = round(sum(active.map((p) => p.minted)), 2);
+    const mintedFromPositions = sum(active.map((p) => p.minted));
     const collateralFromPositions = sum(active.map((p) => p.collateralBalance));
 
-    // Headline figures: aggregate endpoint when present, position feed otherwise.
+    // Active original families only; clone limit fields repeat the original's limit.
     // For a 1:1 bridge the contract itself is authoritative (minted / limit / horizon).
-    const totalMinted = bridge ? bridge.mintedZchf : s ? s.totalMinted : mintedFromPositions;
-    const totalLimit = bridge ? bridge.limitZchf : s ? s.totalLimit : null;
-    const totalCollateral = s ? fromWei(s.totalBalanceRaw, decimals) : collateralFromPositions;
-    const valueChf = s ? s.totalValueLocked.chf : priceChf !== null ? collateralFromPositions * priceChf : null;
+    const totalMinted = bridge ? bridge.mintedZchf : mintedFromPositions;
+    const totalLimit = bridge ? bridge.limitZchf : sum(families.roots.map((p) => fromWei(p.limitForClones)));
+    const totalCollateral = bridge && s ? fromWei(s.totalBalanceRaw, decimals) : collateralFromPositions;
+    const valueChf = bridge && s ? s.totalValueLocked.chf : priceChf !== null ? totalCollateral * priceChf : null;
 
-    const counts: PositionCounts | null = s ? { ...s.positions } : null;
-    const expected = counts ? counts.open : null;
+    const counts: PositionCounts = bridge && s ? { ...s.positions } : {
+      total: list.length, open: active.length, requested: list.filter((p) => p.status === "proposed").length,
+      closed: list.filter((p) => ["closed", "expired", "archived"].includes(p.status)).length,
+      denied: list.filter((p) => p.status === "denied").length,
+      originals: raw.filter((p) => p.isOriginal).length, clones: raw.filter((p) => p.isClone).length,
+    };
+    const expected = s ? s.positions.open : null;
+    // Compare like-for-like with the legacy open scope; intentional lifecycle exclusions
+    // are not missing feed data. Active headlines never fall back to historical stats.
+    const reportedOpen = raw.filter((p) => !p.closed && !p.denied);
+    const reportedMinted = sum(reportedOpen.map((p) => fromWei(p.minted)));
     // Bridges have no positions in the feed by design — the aggregate models them as one pseudo-position.
-    const mintedDiverges = !bridge && s ? Math.abs(s.totalMinted - mintedFromPositions) > Math.max(1, s.totalMinted) * 0.01 : false;
-    const countDiverges = !bridge && expected !== null && expected !== active.length;
+    const mintedDiverges = !bridge && s ? Math.abs(s.totalMinted - reportedMinted) > Math.max(1, s.totalMinted) * 0.01 : false;
+    const countDiverges = !bridge && expected !== null && expected !== reportedOpen.length;
     const reconciliation: Reconciliation = {
-      aggregateSource: s ? "stats" : "positions",
+      aggregateSource: bridge && s ? "stats" : "positions",
       positionsInFeed: active.length,
       positionsExpected: expected,
       mintedFromPositions,
       mintedFromStats: s ? s.totalMinted : null,
-      divergent: mintedDiverges || countDiverges,
-      note: countDiverges
-        ? `The protocol reports ${expected} open position${expected === 1 ? "" : "s"} but the position feed lists ${active.length}; headline figures use the protocol aggregate.`
-        : mintedDiverges
-          ? `Minted ZCHF differs between the aggregate (${round(s!.totalMinted, 0)}) and the position feed (${round(mintedFromPositions, 0)}); headline figures use the aggregate.`
-          : null,
+      divergent: mintedDiverges || countDiverges || unresolvedFamily,
+      note: unresolvedFamily
+        ? "Original ancestry is missing or cyclic for one or more positions; unresolved families are excluded and active totals may be incomplete."
+        : countDiverges
+          ? `The protocol reports ${expected} open position${expected === 1 ? "" : "s"} but the position feed lists ${reportedOpen.length}; active-family figures may be incomplete.`
+          : mintedDiverges
+            ? `Minted ZCHF differs between the aggregate (${round(s!.totalMinted, 0)}) and the position feed (${round(reportedMinted, 0)}); active-family figures may be incomplete.`
+            : null,
     };
 
     const chal = (challengesByCollateral.get(addr) ?? []).map((c) => mapChallenge(c, decimals, now)).sort((a, b) => (b.startedAt ?? "").localeCompare(a.startedAt ?? ""));
@@ -252,7 +265,7 @@ export function buildSnapshot({ positions, prices, collaterals, challenges, stat
       counts,
       totalMintedZchf: round(totalMinted, 2),
       totalLimitZchf: totalLimit !== null ? round(totalLimit, 2) : null,
-      remainingLimitZchf: bridge ? bridge.remainingZchf : totalLimit !== null ? round(Math.max(0, totalLimit - totalMinted), 2) : null,
+      remainingLimitZchf: bridge ? bridge.remainingZchf : round(totalLimit - totalMinted, 2),
       totalCollateral: round(totalCollateral, 6),
       collateralValueChf: valueChf !== null ? round(valueChf, 2) : null,
       utilizationPct: bridge ? null : valueChf && valueChf > 0 ? round((totalMinted / valueChf) * 100, 1) : null,

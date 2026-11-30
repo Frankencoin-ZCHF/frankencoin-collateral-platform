@@ -114,7 +114,9 @@ export interface Position {
   address: string;
   version: 1 | 2;
   owner: string;
-  status: "active" | "closed" | "denied";
+  status: "active" | "closed" | "denied" | "expired" | "archived" | "proposed";
+  /** Resolved original family; null when ancestry cannot be established. */
+  original?: string | null;
   isOriginal: boolean;
   collateralBalance: number;
   minted: number;
@@ -155,7 +157,7 @@ export interface Challenge {
   txHash: string;
 }
 
-/** Per-collateral counts from the protocol's aggregate endpoint (/ecosystem/collateral/stats). */
+/** Active-family counts plus position history (bridge pseudo-counts come from stats). */
 export interface PositionCounts {
   total: number;
   open: number;
@@ -171,10 +173,11 @@ export interface Reconciliation {
   /** Where the headline figures come from. */
   aggregateSource: "stats" | "positions";
   positionsInFeed: number;
+  /** Legacy open count from stats, before active-family lifecycle exclusions. */
   positionsExpected: number | null;
   mintedFromPositions: number;
   mintedFromStats: number | null;
-  /** True when the two sources disagree materially (count mismatch or >1% minted divergence). */
+  /** Missing ancestry or materially incomplete feed vs the legacy stats scope. */
   divergent: boolean;
   note: string | null;
 }
@@ -226,10 +229,10 @@ export interface LiveCollateral {
   price: { chf: number; usd: number; source: string | null; timestamp: string | null } | null;
   /** Position feed (/positions/list) grouped by collateral — used for the table and safety metrics. */
   positions: { total: number; active: number; closed: number; denied: number; list: Position[] };
-  /** Authoritative counts from the aggregate endpoint (null when that source is degraded). */
+  /** Counts in the same active-family scope as totals, with history retained separately. */
   counts: PositionCounts | null;
   totalMintedZchf: number;
-  /** Aggregate minting limit across all originals (null when unknown). */
+  /** Live limit counted once per active original family (null when unknown). */
   totalLimitZchf: number | null;
   /** totalLimit − totalMinted — the protocol-wide remaining capacity for this collateral. */
   remainingLimitZchf: number | null;

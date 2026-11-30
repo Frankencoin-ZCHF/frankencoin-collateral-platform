@@ -44,7 +44,7 @@ describe("lending terms in effective units", () => {
   });
   it("allows integer aggregate rounding but suppresses incomplete reserve splits", () => {
     const p = position(100.8, 20, 1.4);
-    expect(lendingTerms(live([p], 100)).reserveRequired).toBe(20);
+    expect(lendingTerms(live([p], 100)).reserveRequired).toBeCloseTo(20.16); // sum exact position debt × reserve
     expect(lendingTerms(live([p], 110)).outsideReserve).toBeNull();
     const l = live([p]); l.reconciliation.divergent = true;
     expect(lendingTerms(l).reserveRequired).toBeNull();

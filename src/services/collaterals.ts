@@ -29,7 +29,7 @@ export interface CollateralSet {
   warnings: string[];
 }
 
-/** Lifecycle from protocol counts (aggregate endpoint preferred, position feed as fallback). */
+/** Lifecycle from active-family counts, with bridge horizons handled separately. */
 export function deriveLifecycle(live: LiveCollateral | null): CollateralLifecycle {
   if (!live) return "draft";
   // Expiry ends minting, but an outstanding bridge remains part of current backing.

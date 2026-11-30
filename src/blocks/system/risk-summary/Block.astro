@@ -24,7 +24,7 @@ const assessed = data.status === "draft" ? "Proposed" : data.status === "depreca
   <div>
     <p class="fc-kv-label">Global minting limit</p>
     <p class="fc-kv-value">{terms.limit === null ? "Unavailable" : formatCompact(terms.limit)}<span class="ty-small">{terms.limit === null ? "" : " ZCHF"}</span></p>
-    <p class="fc-kv-unit">{l?.bridge ? "Bridge limit" : "Across all originals"}{terms.limitUsedPct !== null && ` · ${formatPercent(terms.limitUsedPct, 1)} used`}</p>
+    <p class="fc-kv-unit">{l?.bridge ? "Bridge limit" : "Across active original families"}{terms.limitUsedPct !== null && ` · ${formatPercent(terms.limitUsedPct, 1)} used`}</p>
     {d && <p class="fc-assessed-term">{assessed}: <strong>{formatMintingLimit(d.params.globalMintingLimit)}</strong></p>}
   </div>
 </div>

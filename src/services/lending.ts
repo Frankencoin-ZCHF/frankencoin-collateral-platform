@@ -35,10 +35,10 @@ export function lendingTerms(live: LiveCollateral | null) {
   const reserve = live?.bridge ? null : term(positions, validReserve, (p) => p.minted);
   const interest = live?.bridge ? null : term(positions, effectiveInterestPct, (p) => p.minted * (1 - (p.reserveContributionPct ?? 0) / 100));
   const feedDebt = funded.reduce((s, p) => s + p.minted, 0);
-  // The stats endpoint truncates ZCHF amounts to integers. Allow at most that rounding
-  // (or floating-point noise at large values), never the broader 1% monitoring tolerance.
+  // Allow legacy integer headline rounding (or floating-point noise at large values),
+  // never the broader 1% feed-completeness tolerance. Reserve uses exact position amounts.
   const complete = Boolean(live && !live.reconciliation.divergent && debt !== null && Math.abs(feedDebt - debt) <= Math.max(1, debt * 1e-8));
-  const reserveRequired = live?.bridge ? 0 : debt === 0 ? 0 : complete && reserve ? debt! * reserve.average / 100 : null;
+  const reserveRequired = live?.bridge ? 0 : debt === 0 ? 0 : complete && reserve ? funded.reduce((s, p) => s + p.minted * p.reserveContributionPct! / 100, 0) : null;
   const outsideReserve = debt !== null && reserveRequired !== null ? debt - reserveRequired : null;
   const backing = live?.collateralValueChf;
   const collateralisationPct = debt !== null && debt > 0 && backing != null && Number.isFinite(backing) && backing >= 0 ? backing / debt * 100 : null;

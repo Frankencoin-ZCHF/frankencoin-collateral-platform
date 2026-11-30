@@ -104,9 +104,10 @@ describe("finding categories", () => {
     expect(itemsFor(chfau)).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ queue: "data", title: "Position data incomplete" }),
-        expect.objectContaining({ queue: "review", title: "Assessment missing" }),
       ]),
     );
+    // Without any position/root in the feed, CHFAU is incomplete, not established active exposure.
+    expect(itemsFor(chfau).some((i) => i.title === "Assessment missing")).toBe(false);
     for (const queue of ["live", "data", "review"] as const)
       expect(attentionGroups(records, queue).every((g) => g.items.every((i) => i.queue === queue))).toBe(true);
   });
