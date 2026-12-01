@@ -1,0 +1,472 @@
+{
+  "0x0b4e3c402f6e2af1a13a7e6bc14b75fa4c4f5296": {
+    "symbol": "HST",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0x1ba26788dfde592fec8bcb0eaff472a42be341b2": {
+    "symbol": "FPS",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984": {
+    "symbol": "UNI",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599": {
+    "symbol": "WBTC",
+    "originals": [
+      "0x194e0d684f1cc6d93843fead521f3d54a5879f4e",
+      "0x8e2dc1ed2ecf29def3a5c436455162d0639e2cf8"
+    ],
+    "activePositions": [
+      "0x8f13b60bdbbb24c2cf2f738a141d7cbbe8f304cf",
+      "0x194e0d684f1cc6d93843fead521f3d54a5879f4e",
+      "0x422050f743582bf753b4d6bf571fa1808a9d70e6",
+      "0xfb21462710937e6192f3f696d57e8f607ed66ec1",
+      "0xc3751144758806eabdc286d7fb22c45468043635",
+      "0x8e2dc1ed2ecf29def3a5c436455162d0639e2cf8"
+    ],
+    "limit": "6000000",
+    "gross": "3323024.08082",
+    "reserve": "664604.816164",
+    "withdrawable": "2658419.264656",
+    "remaining": "2676975.91918"
+  },
+  "0x23346b04a7f55b8760e5860aa5a77383d63491cd": {
+    "symbol": "ysyBOLD",
+    "originals": [
+      "0xe8017ad9a703baae37c23549b3b30841caf3e873"
+    ],
+    "activePositions": [
+      "0x07439d1d8a0542b096c33924840cb7e8f7bc3c98",
+      "0xe8017ad9a703baae37c23549b3b30841caf3e873"
+    ],
+    "limit": "1000000",
+    "gross": "34431.388529814070424988",
+    "reserve": "6886.2777059628140849976",
+    "withdrawable": "27545.1108238512563399904",
+    "remaining": "965568.611470185929575012"
+  },
+  "0x2bd214946806dbee88dd3b44b26a21759723d8a2": {
+    "symbol": "SGG",
+    "originals": [
+      "0x6a7fb6975f2f4defa6df02b4ca4a768bd02e7937"
+    ],
+    "activePositions": [
+      "0x6a7fb6975f2f4defa6df02b4ca4a768bd02e7937"
+    ],
+    "limit": "250000",
+    "gross": "5000",
+    "reserve": "1250",
+    "withdrawable": "3750",
+    "remaining": "245000"
+  },
+  "0x2e880962a9609aa3eab4def919fe9e917e99073b": {
+    "symbol": "BOSS",
+    "originals": [
+      "0xb8d88407aa1f323ecfacfa5f9c47f2729f9fa5e9",
+      "0x9fabcdf8bc542b44569dd66c2c408636297d6f7e",
+      "0xab4f88dcf518df5544c692088bf6e754043967a9"
+    ],
+    "activePositions": [
+      "0xb8d88407aa1f323ecfacfa5f9c47f2729f9fa5e9",
+      "0x4611468a8d8c5c5688c0ddbaa3cb0764dcbedfa7",
+      "0x9fabcdf8bc542b44569dd66c2c408636297d6f7e",
+      "0xab4f88dcf518df5544c692088bf6e754043967a9"
+    ],
+    "limit": "7500000",
+    "gross": "3981969",
+    "reserve": "1592787.6",
+    "withdrawable": "2389181.4",
+    "remaining": "3518031"
+  },
+  "0x343324f53cbeee3ee6d171f2a20f005964c98047": {
+    "symbol": "LENDS",
+    "originals": [
+      "0x224bc870a661cc77742d63b6c1fe82df1841e0d5"
+    ],
+    "activePositions": [
+      "0x2abcf3f9112c0f6f84b826882fc0a531fdadcf3a",
+      "0x224bc870a661cc77742d63b6c1fe82df1841e0d5"
+    ],
+    "limit": "1000000",
+    "gross": "24900",
+    "reserve": "9960",
+    "withdrawable": "14940",
+    "remaining": "975100"
+  },
+  "0x372b2dc06478aa2c8182eee0f12ea0e9a15e2913": {
+    "symbol": "GEM",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0x45804880de22913dafe09f4980848ece6ecbaf78": {
+    "symbol": "PAXG",
+    "originals": [
+      "0x3484c2aaf6cb7c27aa68c89edcdac878020a4da7"
+    ],
+    "activePositions": [
+      "0x44ae64a575de05b135796d863bcce6b6b3cf22a2",
+      "0x897315424b60da52a4a50668653e0af0e840a2a7",
+      "0xff18f3f3a3d9ac09c44e9a444e654ae261bf8750",
+      "0x0cbf898b765709fcb6a897c175de90550689e95a",
+      "0xb9bef81e1c12205550d2c49dde5046ce5784db4f",
+      "0xc6d9e18a64b2a5cc9df2d8cba4dd80fe0b7d56cb",
+      "0x3484c2aaf6cb7c27aa68c89edcdac878020a4da7"
+    ],
+    "limit": "5000000",
+    "gross": "424181.992422761783471856",
+    "reserve": "42418.1992422761783471856",
+    "withdrawable": "381763.7931804856051246704",
+    "remaining": "4575818.007577238216528144"
+  },
+  "0x4b55d555e115ba195f1a42111c6667469090e5ab": {
+    "symbol": "SYT",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0x553c7f9c780316fc1d34b8e14ac2465ab22a090b": {
+    "symbol": "REALU",
+    "originals": [
+      "0x9cf4e932285474e72b82b288c4064054223ba502"
+    ],
+    "activePositions": [
+      "0x76c642645ecc406d5f5178f661cf52d59a0de5c4",
+      "0x253122d6a7eda8bed15da85438fcb58d8ab4de2f",
+      "0x9cf4e932285474e72b82b288c4064054223ba502"
+    ],
+    "limit": "2500000",
+    "gross": "88600.486155294117647059",
+    "reserve": "13290.07292329411764705885",
+    "withdrawable": "75310.41323200000000000015",
+    "remaining": "2411399.513844705882352941"
+  },
+  "0x5601b88a3f6700dd5cc9b94941431c6bfc077163": {
+    "symbol": "wstETH",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0x64e0c986dfe96a8a22dfdfcde1b08f953ac3cb7d": {
+    "symbol": "???",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0x6810e776880c02933d47db1b9fc05908e5386b96": {
+    "symbol": "GNO",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0x68749665ff8d2d112fa859aa293f07a622782f38": {
+    "symbol": "XAUt",
+    "originals": [
+      "0x25bd3a5d6ee54f9ec5536c6ff20c0685d953a70a"
+    ],
+    "activePositions": [
+      "0x3308401b55e918643b62e408412b29250d4d2332",
+      "0x3fe3b141a8462cf3288fe9e707d2010b099dc738",
+      "0x7ae56a1be4979a05e58f55634e0698d18c1bed99",
+      "0x25bd3a5d6ee54f9ec5536c6ff20c0685d953a70a"
+    ],
+    "limit": "5000000",
+    "gross": "659773.19580120845793275",
+    "reserve": "65977.319580120845793275",
+    "withdrawable": "593795.876221087612139475",
+    "remaining": "4340226.80419879154206725"
+  },
+  "0x68fa48b1c2fe52b3d776e1953e0e782b5044ce28": {
+    "symbol": "SPCXx",
+    "originals": [
+      "0xfc538fd2cffa6acd0923172dbd79b3b7512c29bd"
+    ],
+    "activePositions": [
+      "0xfc538fd2cffa6acd0923172dbd79b3b7512c29bd"
+    ],
+    "limit": "2000000",
+    "gross": "89910",
+    "reserve": "22477.5",
+    "withdrawable": "67432.5",
+    "remaining": "1910090"
+  },
+  "0x691b4bacbfe0e3bea191420e96ef41aa76729889": {
+    "symbol": "HPS",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0x6b175474e89094c44da98b954eedeac495271d0f": {
+    "symbol": "DAI",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0": {
+    "symbol": "wstETH",
+    "originals": [
+      "0x826c54287c0c1e2a4d0fbf81e2e734c85c48d3f4",
+      "0xaad88d7e720df16d44e573cbecc79edb09fb82f2"
+    ],
+    "activePositions": [
+      "0x5df3c67a22638b1976428395c479e4622f20559a",
+      "0x421c7c0617174d0cc6e328514e8e8b4dd284d199",
+      "0x7550657f7c7df9005734d3f220769f73b04884a2",
+      "0xe1b80ef4c29fa7d4e5f2d7effd98906dca5c9360",
+      "0xf89d452e6a1dc1ca8f354f285f6522755e387a7e",
+      "0x826c54287c0c1e2a4d0fbf81e2e734c85c48d3f4",
+      "0xaad88d7e720df16d44e573cbecc79edb09fb82f2"
+    ],
+    "limit": "6000000",
+    "gross": "2419497.3333333333333325",
+    "reserve": "554874.333333333333333125",
+    "withdrawable": "1864622.999999999999999375",
+    "remaining": "3580502.6666666666666675"
+  },
+  "0x8747a3114ef7f0eebd3eb337f745e31dbf81a952": {
+    "symbol": "DQTS",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0x8c1bed5b9a0928467c9b1341da1d7bd5e10b6549": {
+    "symbol": "LsETH",
+    "originals": [
+      "0xae4be19e25a10ce9b67d76dc2c8c774f4850b215"
+    ],
+    "activePositions": [
+      "0x3132e6f2193c3f79c4ba094b98caa2a94cf92d79",
+      "0x147b0288269f0ffc497a9a4a0adb98bb5d2dfbbd",
+      "0xae4be19e25a10ce9b67d76dc2c8c774f4850b215"
+    ],
+    "limit": "5000000",
+    "gross": "587897",
+    "reserve": "146974.25",
+    "withdrawable": "440922.75",
+    "remaining": "4412103"
+  },
+  "0x8dfddff2826a2bd362093db50c0c6d2f37106abb": {
+    "symbol": "DST",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0x913b061e19549def21541d66ff121aba8e7f9221": {
+    "symbol": "cbBTC",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0x9d275685dc284c8eb1c79f6aba7a63dc75ec890a": {
+    "symbol": "AAPLx",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0xa9b17f572341219703bc951725bdb3ca756b1a65": {
+    "symbol": "XAUH",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0xba0d8f05700466d48a7464ea27aa316875871a29": {
+    "symbol": "MAL",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0xbc6dc8c0dbf5d80d180167cb12266e062199965b": {
+    "symbol": "JUNK",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+    "symbol": "WETH",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0xc040eaaa8187276278cac428149e83ce6271efff": {
+    "symbol": "???",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0xc174b12b3195d9887e8da7aa886ec11c13101060": {
+    "symbol": "wXAUH",
+    "originals": [
+      "0x557995b06c83b4c303b5fac45f074283ae50b818"
+    ],
+    "activePositions": [
+      "0x557995b06c83b4c303b5fac45f074283ae50b818"
+    ],
+    "limit": "250000",
+    "gross": "179206.6954912",
+    "reserve": "44801.6738728",
+    "withdrawable": "134405.0216184",
+    "remaining": "70793.3045088"
+  },
+  "0xc83d68d4f7fb5a641923da13bd005e437db972d3": {
+    "symbol": "NRT",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0xcaf237f016cba0e41b271e88e9088c09d495ee05": {
+    "symbol": "ZEUS",
+    "originals": [],
+    "activePositions": [],
+    "limit": "0",
+    "gross": "0",
+    "reserve": "0",
+    "withdrawable": "0",
+    "remaining": "0"
+  },
+  "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf": {
+    "symbol": "cbBTC",
+    "originals": [
+      "0x5f2c10f779b7f0c44ee80128a3d7ac75b255bb95",
+      "0x1eed91eefa0da607fa32088ad686fb8ca4254804"
+    ],
+    "activePositions": [
+      "0x02b42334a4ed4cd5642d6abbaf068f2e75a41582",
+      "0x3e48b59c7482c902a91f9d4b2b8a560843cd795d",
+      "0xe2c0f414a8008c225e19feb51b4ac01c6b650ec2",
+      "0x2898bd22937172b22c8ea31d3bc23a8ed80d12eb",
+      "0x37ed203226a65d60f30159faf6bd5ba159a54a08",
+      "0x7c7eeaf962daa3ddce19766f87307d304f53ec78",
+      "0x9212fbd39814c1d7cc5521ebadfd949dbb465551",
+      "0xfce9974a3c32510c059e7c3c799169b6e8aa3e9f",
+      "0x865762a0b70aaa5ebaad1cdc6b253ab02de8158e",
+      "0xf4a7ddf7f17d66ceb60bc13d152e2501840fb327",
+      "0x75e44f22ec31d8b60cca06f6c26b3235f9449fbd",
+      "0x5f2c10f779b7f0c44ee80128a3d7ac75b255bb95",
+      "0x0884620ac2c2f25d8f10f299ebb90619fe1d43ba",
+      "0xdc189ac81bec4db551a0478334691d71109d9382",
+      "0x1eed91eefa0da607fa32088ad686fb8ca4254804"
+    ],
+    "limit": "15000000",
+    "gross": "8694890.369902852047099424",
+    "reserve": "1738978.0739805704094198848",
+    "withdrawable": "6955912.2959222816376795392",
+    "remaining": "6305109.630097147952900576"
+  },
+  "0xd533a949740bb3306d119cc777fa900ba034cd52": {
+    "symbol": "CRV",
+    "originals": [
+      "0xc862bdc0417ec73980ee79aae0eefdea68f88615"
+    ],
+    "activePositions": [
+      "0xc862bdc0417ec73980ee79aae0eefdea68f88615"
+    ],
+    "limit": "2000000",
+    "gross": "7361.51816313632374527",
+    "reserve": "1840.3795407840809363175",
+    "withdrawable": "5521.1386223522428089525",
+    "remaining": "1992638.48183686367625473"
+  },
+  "0xfedc5f4a6c38211c1338aa411018dfaf26612c08": {
+    "symbol": "SPYon",
+    "originals": [
+      "0x6880881ae5a79f0c2657162a0f64072c075a60ce"
+    ],
+    "activePositions": [
+      "0xb61caade4ccef40f4e1f5755151e4c2874ca34b6",
+      "0x5c81749b6c884560dad0c002d7d4785941696c42",
+      "0x6880881ae5a79f0c2657162a0f64072c075a60ce"
+    ],
+    "limit": "5000000",
+    "gross": "2865612.736638489957996412",
+    "reserve": "286561.2736638489957996412",
+    "withdrawable": "2579051.4629746409621967708",
+    "remaining": "2134387.263361510042003588"
+  }
+}

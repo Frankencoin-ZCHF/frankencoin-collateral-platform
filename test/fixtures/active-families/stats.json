@@ -1,0 +1,543 @@
+{
+  "num": 19,
+  "addresses": [
+    "0x8c1bed5b9a0928467c9b1341da1d7bd5e10b6549",
+    "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+    "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+    "0x45804880de22913dafe09f4980848ece6ecbaf78",
+    "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "0x2e880962a9609aa3eab4def919fe9e917e99073b",
+    "0x68fa48b1c2fe52b3d776e1953e0e782b5044ce28",
+    "0xc174b12b3195d9887e8da7aa886ec11c13101060",
+    "0x68749665ff8d2d112fa859aa293f07a622782f38",
+    "0x2bd214946806dbee88dd3b44b26a21759723d8a2",
+    "0xfedc5f4a6c38211c1338aa411018dfaf26612c08",
+    "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "0x553c7f9c780316fc1d34b8e14ac2465ab22a090b",
+    "0x23346b04a7f55b8760e5860aa5a77383d63491cd",
+    "0x8747a3114ef7f0eebd3eb337f745e31dbf81a952",
+    "0x343324f53cbeee3ee6d171f2a20f005964c98047",
+    "0xd533a949740bb3306d119cc777fa900ba034cd52",
+    "0x79d4f0232a66c4c91b89c76362016a1707cfbf4f",
+    "0xbd4dfc058eb95b8de5ceaf39966a1a70f5556f78"
+  ],
+  "totalValueLocked": {
+    "usd": 52504444.16084744,
+    "chf": 44100716.70505401
+  },
+  "map": {
+    "0x8c1bed5b9a0928467c9b1341da1d7bd5e10b6549": {
+      "chainId": 1,
+      "address": "0x8c1BEd5b9a0928467c9B1341Da1D7BD5e10b6549",
+      "name": "Liquid Staked ETH",
+      "symbol": "LsETH",
+      "decimals": 18,
+      "positions": {
+        "total": 11,
+        "open": 11,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 1,
+        "clones": 10
+      },
+      "totalMinted": 3477466,
+      "totalLimit": 10000000,
+      "totalBalanceRaw": "2808112940779288554792",
+      "totalValueLocked": {
+        "usd": 5152675.729290327,
+        "chf": 4327951.590427288
+      },
+      "price": {
+        "usd": 1834.9984790919968,
+        "chf": 1541.29
+      }
+    },
+    "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0": {
+      "chainId": 1,
+      "address": "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+      "name": "Wrapped liquid staked Ether 2.0",
+      "symbol": "wstETH",
+      "decimals": 18,
+      "positions": {
+        "total": 7,
+        "open": 7,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 2,
+        "clones": 5
+      },
+      "totalMinted": 2419497,
+      "totalLimit": 6000000,
+      "totalBalanceRaw": "2161772977151115329874",
+      "totalValueLocked": {
+        "usd": 4413250.691920772,
+        "chf": 3706877.0391424387
+      },
+      "price": {
+        "usd": 2042.2261415644482,
+        "chf": 1715.35
+      }
+    },
+    "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf": {
+      "chainId": 1,
+      "address": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+      "name": "Coinbase Wrapped BTC",
+      "symbol": "cbBTC",
+      "decimals": 8,
+      "positions": {
+        "total": 15,
+        "open": 15,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 2,
+        "clones": 13
+      },
+      "totalMinted": 8694890,
+      "totalLimit": 15000000,
+      "totalBalanceRaw": "23459599539",
+      "totalValueLocked": {
+        "usd": 13769627.908899441,
+        "chf": 11565696.375797583
+      },
+      "price": {
+        "usd": 58844.56371324548,
+        "chf": 49426.05
+      }
+    },
+    "0x45804880de22913dafe09f4980848ece6ecbaf78": {
+      "chainId": 1,
+      "address": "0x45804880De22913dAFE09f4980848ECE6EcbAf78",
+      "name": "Paxos Gold",
+      "symbol": "PAXG",
+      "decimals": 18,
+      "positions": {
+        "total": 7,
+        "open": 7,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 1,
+        "clones": 6
+      },
+      "totalMinted": 424181,
+      "totalLimit": 5000000,
+      "totalBalanceRaw": "174470642697155811062",
+      "totalValueLocked": {
+        "usd": 631431.001026,
+        "chf": 530365.7650336862
+      },
+      "price": {
+        "usd": 3628.913799,
+        "chf": 3048.08
+      }
+    },
+    "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599": {
+      "chainId": 1,
+      "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+      "name": "Wrapped BTC",
+      "symbol": "WBTC",
+      "decimals": 8,
+      "positions": {
+        "total": 10,
+        "open": 10,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 2,
+        "clones": 8
+      },
+      "totalMinted": 4804030,
+      "totalLimit": 9006300,
+      "totalBalanceRaw": "11901948491",
+      "totalValueLocked": {
+        "usd": 7009471.5917324,
+        "chf": 5887553.441611853
+      },
+      "price": {
+        "usd": 58903.1226196,
+        "chf": 49475.24
+      }
+    },
+    "0x2e880962a9609aa3eab4def919fe9e917e99073b": {
+      "chainId": 1,
+      "address": "0x2E880962A9609aA3eab4DEF919FE9E917E99073B",
+      "name": "Boss Info AG",
+      "symbol": "BOSS",
+      "decimals": 0,
+      "positions": {
+        "total": 4,
+        "open": 4,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 3,
+        "clones": 1
+      },
+      "totalMinted": 3981969,
+      "totalLimit": 9500000,
+      "totalBalanceRaw": "796395",
+      "totalValueLocked": {
+        "usd": 8179239.2373594,
+        "chf": 6870091.060570274
+      },
+      "price": {
+        "usd": 10.27032972,
+        "chf": 8.63
+      }
+    },
+    "0x68fa48b1c2fe52b3d776e1953e0e782b5044ce28": {
+      "chainId": 1,
+      "address": "0x68fa48B1C2FE52b3D776E1953e0E782b5044Ce28",
+      "name": "SpaceX xStock",
+      "symbol": "SPCXx",
+      "decimals": 18,
+      "positions": {
+        "total": 1,
+        "open": 1,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 1,
+        "clones": 0
+      },
+      "totalMinted": 89910,
+      "totalLimit": 2000000,
+      "totalBalanceRaw": "999000000000000000000",
+      "totalValueLocked": {
+        "usd": 135684.612567,
+        "chf": 113967.27945011543
+      },
+      "price": {
+        "usd": 135.820433,
+        "chf": 114.08
+      }
+    },
+    "0xc174b12b3195d9887e8da7aa886ec11c13101060": {
+      "chainId": 1,
+      "address": "0xC174B12B3195D9887e8dA7aA886EC11c13101060",
+      "name": "Wrapped Herculis Gold Coin",
+      "symbol": "wXAUH",
+      "decimals": 18,
+      "positions": {
+        "total": 1,
+        "open": 1,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 1,
+        "clones": 0
+      },
+      "totalMinted": 179206,
+      "totalLimit": 250000,
+      "totalBalanceRaw": "2240083693640000000000",
+      "totalValueLocked": {
+        "usd": 262471.7923138573,
+        "chf": 220461.22649047716
+      },
+      "price": {
+        "usd": 117.17490728297201,
+        "chf": 98.42
+      }
+    },
+    "0x68749665ff8d2d112fa859aa293f07a622782f38": {
+      "chainId": 1,
+      "address": "0x68749665FF8D2d112Fa859AA293F07A622782F38",
+      "name": "Tether Gold",
+      "symbol": "XAUt",
+      "decimals": 6,
+      "positions": {
+        "total": 4,
+        "open": 4,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 1,
+        "clones": 3
+      },
+      "totalMinted": 659773,
+      "totalLimit": 5000000,
+      "totalBalanceRaw": "267520328",
+      "totalValueLocked": {
+        "usd": 968259.48,
+        "chf": 813282.3365132397
+      },
+      "price": {
+        "usd": 3626.44,
+        "chf": 3046
+      }
+    },
+    "0x2bd214946806dbee88dd3b44b26a21759723d8a2": {
+      "chainId": 1,
+      "address": "0x2Bd214946806DbEE88Dd3b44b26A21759723d8A2",
+      "name": "SWISSGRAMS GOLD",
+      "symbol": "SGG",
+      "decimals": 6,
+      "positions": {
+        "total": 1,
+        "open": 1,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 1,
+        "clones": 0
+      },
+      "totalMinted": 5000,
+      "totalLimit": 250000,
+      "totalBalanceRaw": "2500000",
+      "totalValueLocked": {
+        "usd": 7497.7,
+        "chf": 6297.6372557440045
+      },
+      "price": {
+        "usd": 3748.85,
+        "chf": 3148.82
+      }
+    },
+    "0xfedc5f4a6c38211c1338aa411018dfaf26612c08": {
+      "chainId": 1,
+      "address": "0xFeDC5f4a6c38211c1338aa411018DFAf26612c08",
+      "name": "SPDR S&P 500 ETF (Ondo Tokenized)",
+      "symbol": "SPYon",
+      "decimals": 18,
+      "positions": {
+        "total": 3,
+        "open": 3,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 1,
+        "clones": 2
+      },
+      "totalMinted": 2865612,
+      "totalLimit": 5000000,
+      "totalBalanceRaw": "5737771696906475388179",
+      "totalValueLocked": {
+        "usd": 4238204.272564469,
+        "chf": 3559848.103332411
+      },
+      "price": {
+        "usd": 738.7492195510665,
+        "chf": 620.51
+      }
+    },
+    "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+      "chainId": 1,
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "name": "Wrapped Ether",
+      "symbol": "WETH",
+      "decimals": 18,
+      "positions": {
+        "total": 4,
+        "open": 4,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 0,
+        "clones": 4
+      },
+      "totalMinted": 516184,
+      "totalLimit": 28500000,
+      "totalBalanceRaw": "514618171269933891696",
+      "totalValueLocked": {
+        "usd": 840615.3190932414,
+        "chf": 706068.5745322874
+      },
+      "price": {
+        "usd": 1635.438363994633,
+        "chf": 1373.67
+      }
+    },
+    "0x553c7f9c780316fc1d34b8e14ac2465ab22a090b": {
+      "chainId": 1,
+      "address": "0x553C7f9C780316FC1D34b8e14ac2465Ab22a090B",
+      "name": "RealUnit Shares",
+      "symbol": "REALU",
+      "decimals": 0,
+      "positions": {
+        "total": 3,
+        "open": 3,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 1,
+        "clones": 2
+      },
+      "totalMinted": 88600,
+      "totalLimit": 2500000,
+      "totalBalanceRaw": "81074",
+      "totalValueLocked": {
+        "usd": 126193.49872751604,
+        "chf": 105995.2890911998
+      },
+      "price": {
+        "usd": 1.55652242059743,
+        "chf": 1.31
+      }
+    },
+    "0x23346b04a7f55b8760e5860aa5a77383d63491cd": {
+      "chainId": 1,
+      "address": "0x23346B04a7f55b8760E5860AA5A77383D63491cD",
+      "name": "Staked yBOLD",
+      "symbol": "ysyBOLD",
+      "decimals": 18,
+      "positions": {
+        "total": 2,
+        "open": 2,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 1,
+        "clones": 1
+      },
+      "totalMinted": 34431,
+      "totalLimit": 1000000,
+      "totalBalanceRaw": "55342498039752093899985",
+      "totalValueLocked": {
+        "usd": 62614.04207395516,
+        "chf": 52592.19815378885
+      },
+      "price": {
+        "usd": 1.1314018661044987,
+        "chf": 0.95
+      }
+    },
+    "0x8747a3114ef7f0eebd3eb337f745e31dbf81a952": {
+      "chainId": 1,
+      "address": "0x8747a3114Ef7f0eEBd3eB337F745E31dBF81a952",
+      "name": "Draggable quitt.shares",
+      "symbol": "DQTS",
+      "decimals": 0,
+      "positions": {
+        "total": 1,
+        "open": 1,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 0,
+        "clones": 1
+      },
+      "totalMinted": 3520000,
+      "totalLimit": 5000000,
+      "totalBalanceRaw": "600000",
+      "totalValueLocked": {
+        "usd": 5702812.176000001,
+        "chf": 4790034.600222487
+      },
+      "price": {
+        "usd": 9.50468696,
+        "chf": 7.98
+      }
+    },
+    "0x343324f53cbeee3ee6d171f2a20f005964c98047": {
+      "chainId": 1,
+      "address": "0x343324F53CBEEE3Ee6d171f2a20F005964C98047",
+      "name": "Switzerlend AG C1 Shares SHA",
+      "symbol": "LENDS",
+      "decimals": 0,
+      "positions": {
+        "total": 2,
+        "open": 2,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 1,
+        "clones": 1
+      },
+      "totalMinted": 24900,
+      "totalLimit": 1000000,
+      "totalBalanceRaw": "1245",
+      "totalValueLocked": {
+        "usd": 101658.43155909001,
+        "chf": 85387.24221388256
+      },
+      "price": {
+        "usd": 81.653358682,
+        "chf": 68.58
+      }
+    },
+    "0xd533a949740bb3306d119cc777fa900ba034cd52": {
+      "chainId": 1,
+      "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+      "name": "Curve DAO Token",
+      "symbol": "CRV",
+      "decimals": 18,
+      "positions": {
+        "total": 1,
+        "open": 1,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 1,
+        "clones": 0
+      },
+      "totalMinted": 7361,
+      "totalLimit": 2000000,
+      "totalBalanceRaw": "61345984692802697877250",
+      "totalValueLocked": {
+        "usd": 10332.78432815,
+        "chf": 8678.945215269381
+      },
+      "price": {
+        "usd": 0.16843727,
+        "chf": 0.14
+      }
+    },
+    "0x79d4f0232a66c4c91b89c76362016a1707cfbf4f": {
+      "chainId": 1,
+      "address": "0x79d4f0232A66c4c91b89c76362016A1707CFBF4f",
+      "name": "VNX Franc",
+      "symbol": "VCHF",
+      "decimals": 18,
+      "positions": {
+        "total": 0,
+        "open": 0,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 0,
+        "clones": 0
+      },
+      "totalMinted": 0,
+      "totalLimit": 0,
+      "totalBalanceRaw": "0",
+      "totalValueLocked": {
+        "usd": 0,
+        "chf": 0
+      },
+      "price": {
+        "usd": 1.1865603245125003,
+        "chf": 1
+      }
+    },
+    "0xbd4dfc058eb95b8de5ceaf39966a1a70f5556f78": {
+      "chainId": 1,
+      "address": "0xBD4DfC058eb95b8De5ceAF39966A1a70F5556F78",
+      "name": "AllUnity CHF",
+      "symbol": "CHFAU",
+      "decimals": 6,
+      "positions": {
+        "total": 1,
+        "open": 1,
+        "requested": 0,
+        "closed": 0,
+        "denied": 0,
+        "originals": 1,
+        "clones": 0
+      },
+      "totalMinted": 749568,
+      "totalLimit": 10000000,
+      "totalBalanceRaw": "749568706215",
+      "totalValueLocked": {
+        "usd": 892403.8913918117,
+        "chf": 749568
+      },
+      "price": {
+        "usd": 1.190557616376115,
+        "chf": 1
+      }
+    }
+  }
+}

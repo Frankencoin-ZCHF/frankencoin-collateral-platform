@@ -72,6 +72,7 @@ export interface ApiPosition {
   denied: boolean;
   denyDate: number;
   closed: boolean;
+  archived?: boolean;
   original: string;
   minimumCollateral: string;
   riskPremiumPPM?: number;

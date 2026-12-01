@@ -64,6 +64,6 @@ const total = l.counts?.total ?? l.positions.total;
   </div>
 </div>
 <p class="ty-2xs text-[var(--color-gray-60)] mt-4">
-  Source: {l.reconciliation.aggregateSource === "stats" ? "protocol aggregate (api.frankencoin.com/ecosystem/collateral/stats)" : "position feed (aggregate endpoint unavailable)"}
+  Source: {l.reconciliation.aggregateSource === "stats" ? "protocol aggregate (api.frankencoin.com/ecosystem/collateral/stats)" : "active original families (api.frankencoin.com/positions/list); inactive families excluded"}
   {l.price?.source && ` · price via ${l.price.source}`}{l.price?.timestamp && ` (${formatDateTime(l.price.timestamp)})`}
 </p>

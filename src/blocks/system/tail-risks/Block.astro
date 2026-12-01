@@ -16,7 +16,7 @@ const { data } = Astro.props as Props;
         <th>Risk</th>
         <th>Probability</th>
         <th>Severity</th>
-        <th class="fc-num">Compensation</th>
+        <th>Compensation</th>
       </tr>
     </thead>
     <tbody>
@@ -29,7 +29,7 @@ const { data } = Astro.props as Props;
               <td>{r.name}</td>
               <td><Pill value={r.probability} /></td>
               <td><Pill value={r.severity} /></td>
-              <td class="fc-num">{formatPercent(r.compensationPct)}</td>
+              <td class="text-left tabular-nums whitespace-nowrap">{formatPercent(r.compensationPct)}</td>
             </tr>
           )),
         )
@@ -38,7 +38,7 @@ const { data } = Astro.props as Props;
     <tfoot>
       <tr>
         <td colspan="4" class="font-bold text-[var(--color-brand-deep-blue)]">Total tail-risk compensation</td>
-        <td class="fc-num font-bold">{formatPercent(data.totalCompensationPct)}</td>
+        <td class="text-left tabular-nums whitespace-nowrap font-bold">{formatPercent(data.totalCompensationPct)}</td>
       </tr>
     </tfoot>
   </table>
