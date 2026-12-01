@@ -23,14 +23,17 @@ const CHFAU = "0xbd4dfc058eb95b8de5ceaf39966a1a70f5556f78";
 describe("buildSnapshot — active original families with stats cross-check", () => {
   const snap = buildSnapshot(inputs);
 
-  it("excludes WETH clones whose original is closed, despite historical stats", () => {
+  it("keeps WETH clones whose original is closed and counts that family's limit once", () => {
     const weth = snap.get(WETH)!;
     const s = inputs.stats![WETH]!;
-    expect(s.totalMinted).toBeGreaterThan(0);
-    expect(weth.totalMintedZchf).toBe(0);
-    expect(weth.totalLimitZchf).toBe(0);
-    expect(weth.remainingLimitZchf).toBe(0);
-    expect(weth.positions.active).toBe(0);
+    expect(Math.abs(weth.totalMintedZchf - s.totalMinted)).toBeLessThan(1); // stats truncates to integers
+    expect(weth.positions.active).toBe(s.positions.open);
+    expect(weth.totalLimitZchf).toBeGreaterThan(0);
+    expect(weth.totalLimitZchf).toBeLessThan(s.totalLimit); // historical aggregate still counts retired families
+    expect(weth.remainingLimitZchf).toBeCloseTo(weth.totalLimitZchf! - weth.totalMintedZchf, 2);
+    // Summing the per-clone capacity fields overstates the real remaining limit several times over.
+    const naive = weth.positions.list.filter((p) => p.status === "active").reduce((n, p) => n + p.availableForClones + p.availableForMinting, 0);
+    expect(naive).toBeGreaterThan(weth.remainingLimitZchf! * 2);
     expect(weth.reconciliation.aggregateSource).toBe("positions");
     expect(weth.reconciliation.divergent).toBe(false);
   });
@@ -38,8 +41,9 @@ describe("buildSnapshot — active original families with stats cross-check", ()
   it("surfaces a collateral that exists in the aggregate but not in the position feed (CHFAU) and flags the divergence", () => {
     const c = snap.get(CHFAU)!;
     expect(c.symbol).toBe("CHFAU");
-    expect(c.counts?.open).toBe(0);
-    expect(c.totalMintedZchf).toBe(0); // no active family can be established from stats alone
+    expect(c.counts?.open).toBe(1);
+    expect(c.totalMintedZchf).toBeGreaterThan(0); // nothing in the feed: keep the aggregate, flagged
+    expect(c.reconciliation.aggregateSource).toBe("stats");
     expect(c.positions.list).toHaveLength(0);
     expect(c.reconciliation.divergent).toBe(true);
     expect(c.reconciliation.note).toMatch(/position feed lists 0/);
@@ -49,8 +53,7 @@ describe("buildSnapshot — active original families with stats cross-check", ()
     const noStats = buildSnapshot({ ...inputs, stats: null });
     const weth = noStats.get(WETH)!;
     expect(weth.reconciliation.aggregateSource).toBe("positions");
-    expect(weth.totalLimitZchf).toBe(0);
-    expect(weth.remainingLimitZchf).toBe(0);
+    expect(weth.totalLimitZchf).toBe(snap.get(WETH)!.totalLimitZchf);
     expect(weth.totalMintedZchf).toBeCloseTo(weth.reconciliation.mintedFromPositions, 0);
     expect(noStats.has(CHFAU)).toBe(true); // still listed via /ecosystem/collateral/list
   });
@@ -179,7 +182,7 @@ describe("join — identity is the contract address", () => {
     expect(s.coverage.draft).toBe(2);
     expect(s.coverage.missing).toBe(s.lifecycle.live - 2);
     expect(s.concentration?.ticker).toBeDefined();
-    expect(s.totalMintedZchf).toBeGreaterThan(30_000_000); // established active families only
+    expect(s.totalMintedZchf).toBeGreaterThan(30_000_000); // includes CHFAU's 600k from the aggregate
     expect(s.lastAssessmentDate).toBe("2026-08-01");
   });
 });

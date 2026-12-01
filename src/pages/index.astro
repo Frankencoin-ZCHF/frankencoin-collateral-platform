@@ -109,7 +109,7 @@ Astro.response.headers.set("Cache-Control", "public, max-age=60, s-maxage=60");
           <div><dt>Average overcollateralisation</dt><dd>Total reported collateral value ÷ gross debt − 1. For 140 CHF backing and 100 ZCHF debt, this is +40%. Individual positions can have less protection; open an asset to inspect them.</dd></div>
           <div><dt>Retained reserve</dt><dd>The share of each position’s gross debt assigned to the minter reserve. Amounts shown are reserve requirements; recoverable amounts can be lower after protocol losses.</dd></div>
           <div><dt>Effective annual interest</dt><dd>Annual fee rate on gross debt ÷ (1 − reserve share). This includes the base rate and contract premium. Ranges span open positions. It follows the assessment framework; upfront fees and loan duration affect the borrower’s realised cost.</dd></div>
-          <div><dt>Global minting limit</dt><dd>Live limits summed once per active original family. Gross debt and reserve include active originals and active clones; expired, closed, denied or archived families are excluded. Unused limit is not a quote for immediately available borrowing. Assessment recommendations do not set these monitoring limits.</dd></div>
+          <div><dt>Global minting limit</dt><dd>Live limits summed once per original family that still has an open position. Gross debt and reserve include every open, unexpired position, including clones whose original has since been closed; families with no open position, and expired, denied or archived ones, are excluded. Unused limit is not a quote for immediately available borrowing. Assessment recommendations do not set these monitoring limits.</dd></div>
         </dl>
       </details>
       <details id="advanced-grid" class="fc-card p-4">
