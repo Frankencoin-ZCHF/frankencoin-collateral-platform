@@ -11,7 +11,10 @@ function lifecycle(p: ApiPosition, now: number): Position["status"] {
   return "active";
 }
 
-/** Resolve the immutable original, not the clone's immediate parent. Missing/cyclic roots fail closed. */
+/**
+ * Resolve the immutable original, not the clone's immediate parent. Missing/cyclic roots fail closed.
+ * `roots` holds one original per family with at least one active member (its limit is counted once).
+ */
 export function positionFamilies(positions: ApiPosition[], now: number) {
   const byAddress = new Map(positions.map((p) => [p.position.toLowerCase(), p]));
   const rootOf = (position: ApiPosition): ApiPosition | null => {
@@ -26,14 +29,17 @@ export function positionFamilies(positions: ApiPosition[], now: number) {
     }
     return null;
   };
+  // A closed original stays the family's limit holder while clones are still open: closing
+  // empties that one position, it does not retire its descendants' debt. Denied, expired,
+  // archived and not-yet-started originals do end the family (clones cannot outlive them).
   const roots = new Map<string, ApiPosition>();
   const states = new Map<string, { original: string | null; status: Position["status"] }>();
   for (const p of positions) {
     const root = rootOf(p);
     const own = lifecycle(p, now);
     const rootStatus = root ? lifecycle(root, now) : "archived";
-    const status = own !== "active" ? own : rootStatus;
-    if (root && rootStatus === "active") roots.set(root.position.toLowerCase(), root);
+    const status = own !== "active" ? own : rootStatus === "closed" ? "active" : rootStatus;
+    if (root && status === "active") roots.set(root.position.toLowerCase(), root);
     states.set(p.position.toLowerCase(), { original: root?.position.toLowerCase() ?? null, status });
   }
   return { roots: [...roots.values()], states };

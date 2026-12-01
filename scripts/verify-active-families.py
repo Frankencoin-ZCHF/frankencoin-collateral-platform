@@ -27,11 +27,17 @@ def original(p):
     return None
 
 
+def family_open(root):
+    return root["closed"] and not (root["denied"] or root.get("archived")) and root["start"] <= now < root["expiration"]
+
+
 result = {}
 for token in sorted({p["collateral"].lower() for p in positions}):
     members = [p for p in positions if p["collateral"].lower() == token]
-    roots = [p for p in members if p["isOriginal"] and live(p)]
-    active = [p for p in members if live(p) and (root := original(p)) and root["collateral"].lower() == token and live(root)]
+    # A closed original keeps its family alive while a clone is open; denied, expired,
+    # archived or not-yet-started originals end the family.
+    active = [p for p in members if live(p) and (root := original(p)) and root["collateral"].lower() == token and (live(root) or family_open(root))]
+    roots = list({original(p)["position"].lower(): original(p) for p in active}.values())
     scale = Decimal(10) ** 18
     limit = sum((Decimal(p["limitForClones"]) / scale for p in roots), Decimal(0))
     gross = sum((Decimal(p["minted"]) / scale for p in active), Decimal(0))

@@ -1,7 +1,9 @@
 /**
  * Live protocol data per collateral.
  *
- * Headline figures and safety metrics use active original families from /positions/list.
+ * Headline figures and safety metrics use active position families from /positions/list: every
+ * open, unexpired position counts, including clones whose original has since been closed, and a
+ * family's limit is counted once while it has an open member.
  * Historical stats can include expired/closed family limits and must not override live terms.
  * The stats endpoint remains a feed-completeness cross-check, not an active-scope total.
  *
@@ -202,14 +204,20 @@ export function buildSnapshot({ positions, prices, collaterals, challenges, stat
     const mintedFromPositions = sum(active.map((p) => p.minted));
     const collateralFromPositions = sum(active.map((p) => p.collateralBalance));
 
-    // Active original families only; clone limit fields repeat the original's limit.
+    // Every open, unexpired position counts; each family's limit is counted once, on its
+    // original (clone limit fields repeat it). Families without an open member are history.
     // For a 1:1 bridge the contract itself is authoritative (minted / limit / horizon).
-    const totalMinted = bridge ? bridge.mintedZchf : mintedFromPositions;
-    const totalLimit = bridge ? bridge.limitZchf : sum(families.roots.map((p) => fromWei(p.limitForClones)));
-    const totalCollateral = bridge && s ? fromWei(s.totalBalanceRaw, decimals) : collateralFromPositions;
-    const valueChf = bridge && s ? s.totalValueLocked.chf : priceChf !== null ? totalCollateral * priceChf : null;
+    // A collateral the aggregate knows but the feed does not list at all (a bridge whose
+    // on-chain read failed, or a feed gap) keeps the aggregate's figures, flagged as divergent,
+    // rather than a reassuring zero. With any position in the feed, families always win.
+    const statsOnly = !bridge && raw.length === 0 ? s : null;
+    const fromStats = bridge ? s : statsOnly;
+    const totalMinted = bridge ? bridge.mintedZchf : statsOnly ? statsOnly.totalMinted : mintedFromPositions;
+    const totalLimit = bridge ? bridge.limitZchf : statsOnly ? statsOnly.totalLimit : sum(families.roots.map((p) => fromWei(p.limitForClones)));
+    const totalCollateral = fromStats ? fromWei(fromStats.totalBalanceRaw, decimals) : collateralFromPositions;
+    const valueChf = fromStats ? fromStats.totalValueLocked.chf : priceChf !== null ? totalCollateral * priceChf : null;
 
-    const counts: PositionCounts = bridge && s ? { ...s.positions } : {
+    const counts: PositionCounts = fromStats ? { ...fromStats.positions } : {
       total: list.length, open: active.length, requested: list.filter((p) => p.status === "proposed").length,
       closed: list.filter((p) => ["closed", "expired", "archived"].includes(p.status)).length,
       denied: list.filter((p) => p.status === "denied").length,
@@ -224,7 +232,7 @@ export function buildSnapshot({ positions, prices, collaterals, challenges, stat
     const mintedDiverges = !bridge && s ? Math.abs(s.totalMinted - reportedMinted) > Math.max(1, s.totalMinted) * 0.01 : false;
     const countDiverges = !bridge && expected !== null && expected !== reportedOpen.length;
     const reconciliation: Reconciliation = {
-      aggregateSource: bridge && s ? "stats" : "positions",
+      aggregateSource: fromStats ? "stats" : "positions",
       positionsInFeed: active.length,
       positionsExpected: expected,
       mintedFromPositions,
@@ -233,7 +241,7 @@ export function buildSnapshot({ positions, prices, collaterals, challenges, stat
       note: unresolvedFamily
         ? "Original ancestry is missing or cyclic for one or more positions; unresolved families are excluded and active totals may be incomplete."
         : countDiverges
-          ? `The protocol reports ${expected} open position${expected === 1 ? "" : "s"} but the position feed lists ${reportedOpen.length}; active-family figures may be incomplete.`
+          ? `The protocol reports ${expected} open position${expected === 1 ? "" : "s"} but the position feed lists ${reportedOpen.length}; ${statsOnly ? "headline figures use the protocol aggregate" : "active-family figures may be incomplete"}.`
           : mintedDiverges
             ? `Minted ZCHF differs between the aggregate (${round(s!.totalMinted, 0)}) and the position feed (${round(reportedMinted, 0)}); active-family figures may be incomplete.`
             : null,

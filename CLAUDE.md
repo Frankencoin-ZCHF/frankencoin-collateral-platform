@@ -50,13 +50,15 @@ pages/*.astro ──▶ services/* ──▶ upstream/* ──▶ lib/cache.ts
   the Commits API for all three folders and the historical `publish` alias because `?path=` does not
   follow renames. `atVersion()` resolves moved files in the requested commit's tree after a 404;
   network failures are not masked by loading a different version.
-- `src/services/protocol.ts` — headline figures (minted, aggregate limit, remaining capacity,
-  open/requested/closed/denied counts, TVL) come from `/ecosystem/collateral/stats`, the protocol's
-  authoritative aggregate. `/positions/list` (V1+V2) is grouped by collateral only for the position
-  table and `computeSafety()` (liquidation buffers, debt near liquidation), and is **reconciled**
-  against the aggregate — divergence (e.g. CHFAU's open position missing from the feed) is flagged,
-  never hidden. Never sum per-position `availableForClones`/`availableForMinting`: clones repeat
-  their parent's capacity, so the sum overstates several-fold.
+- `src/services/protocol.ts` — headline figures (minted, limit, remaining capacity, counts, collateral
+  value) come from **active position families** in `/positions/list` (`position-families.ts`): every
+  open, unexpired position counts, including clones whose original has since been closed, and each
+  family's limit (`limitForClones` on the original) is counted once while the family has an open
+  member. Denied/expired/archived originals end the family; missing or cyclic ancestry fails closed
+  and is flagged. `/ecosystem/collateral/stats` is a completeness cross-check (it still counts
+  retired family limits) and the fallback only for a collateral the feed does not list at all
+  (flagged divergent, never hidden). Never sum per-position `availableForClones`/`availableForMinting`:
+  clones repeat their parent's capacity, so the sum overstates several-fold.
 - `src/services/collaterals.ts` — `join()` unions assessed and live collaterals **by contract
   address only**. An assessment whose address matches nothing is never merged with a same-symbol
   token: it stays assessment-only with an `address-mismatch` issue pointing at the live record.

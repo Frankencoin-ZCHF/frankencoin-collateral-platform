@@ -41,6 +41,16 @@ describe("active original families — captured live indexer regression", () => 
     }
   });
 
+  it("includes every open position: no outstanding debt is hidden behind a closed original", () => {
+    const snap = buildSnapshot(inputs);
+    const DQTS = inputs.positions.find((p) => p.collateralSymbol === "DQTS")!.collateral.toLowerCase();
+    expect(snap.get(DQTS)).toMatchObject({ totalMintedZchf: 3_520_000, totalLimitZchf: 5_000_000, remainingLimitZchf: 1_480_000 });
+    expect(collaterals.deriveLifecycle(snap.get(DQTS)!)).toBe("live");
+    const open = inputs.positions.filter((p) => !p.closed && !p.denied && p.start <= inputs.now! && inputs.now! < p.expiration);
+    const total = [...snap.values()].filter((l) => l.positions.total > 0).reduce((n, l) => n + l.totalMintedZchf, 0);
+    expect(total).toBeCloseTo(open.reduce((n, p) => n + Number(p.minted) / 1e18, 0), 0);
+  });
+
   it("counts BOSS's three live original limits once, including original and clone debt", () => {
     const live = buildSnapshot(inputs).get(BOSS)!;
     expect(live).toMatchObject({ totalLimitZchf: 7_500_000, totalMintedZchf: 3_981_969, remainingLimitZchf: 3_518_031 });
@@ -81,7 +91,7 @@ describe("active original families — captured live indexer regression", () => 
 
 describe("family lifecycle and recursive ancestry", () => {
   it.each([
-    { closed: true }, { denied: true }, { archived: true }, { expiration: 500 }, { start: 501 },
+    { denied: true }, { archived: true }, { expiration: 500 }, { start: 501 },
   ])("excludes a whole inactive original family: %j", (state) => {
     const live = snapshot([root(state), clone(), clone({ position: "0xccc", original: "0xbbb" })]);
     expect(live.totalLimitZchf).toBe(0);
@@ -90,6 +100,18 @@ describe("family lifecycle and recursive ancestry", () => {
     expect(live.positions.active).toBe(0);
     expect(live.safety).toBeNull();
     expect(lendingTerms(live)).toMatchObject({ reserveRequired: 0, outsideReserve: 0 });
+  });
+  it("keeps open clones of a closed original, with the family limit counted once", () => {
+    const live = snapshot([root({ closed: true, minted: "0" }), clone(), clone({ position: "0xccc", original: "0xbbb", minted: unit(50) })]);
+    expect(live).toMatchObject({ totalLimitZchf: 1000, totalMintedZchf: 250, remainingLimitZchf: 750 });
+    expect(live.positions.active).toBe(2);
+    expect(live.positions.list.find((p) => p.address === "0xaaa")!.status).toBe("closed");
+    expect(lendingTerms(live)).toMatchObject({ reserveRequired: 100, outsideReserve: 150 });
+  });
+  it("drops a closed original's limit once its last clone is closed", () => {
+    const live = snapshot([root({ closed: true }), clone({ closed: true })]);
+    expect(live).toMatchObject({ totalLimitZchf: 0, totalMintedZchf: 0 });
+    expect(live.positions.active).toBe(0);
   });
   it("resolves nested/mixed-case ancestry, ignores repeated clone capacity and weighs each reserve", () => {
     const live = snapshot([clone({ position: "0xccc", original: "0xBbB", minted: unit(50) }), clone(), root()]);
